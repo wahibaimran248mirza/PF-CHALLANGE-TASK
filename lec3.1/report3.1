@@ -1,0 +1,11 @@
+# Task 3.1 notes
+
+Used a single printf call by splitting the string across lines. No %s, %c, or puts.
+
+Tab check:
+When redirecting output (./a > out.txt) and opening it with cat -A out.txt, line 3 starts with ^I which proves it is a real tab character and not spaces
+
+Why escapes behave like this:
+- \n turns into a newline instead of printing literally.
+- \\n escapes the backslash first, so it prints `\n` as plain text.
+- %%` is used because a single `%` tells printf to look for a format specifier.
