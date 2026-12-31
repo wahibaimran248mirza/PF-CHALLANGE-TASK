@@ -1,0 +1,7 @@
+# Task 5.4 notes
+
+No arrays, no extra functions, just `main` with the `c = c * (r - k) / (k + 1)` formula.
+
+- `long long` is needed because multiplying before dividing crosses `int` limits (max `c * (r - k)` in 32 rows is at `r = 31, k = 15`: `4808643120`).
+- Division always comes out even because `C(r, k)` times `(r - k)` is a multiple of `k + 1`.
+- That star shape is Sierpinski's triangle: odd + odd = even, even + even = even, odd + even = odd, so the same pattern repeats.
