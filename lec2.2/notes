@@ -1,0 +1,7 @@
+# Task 2.2 notes
+
+Tested nohdr.cwi thout #include <stdio.h> using gcc -std=c17 -Wall -Wextra -pedantic nohdr.c
+
+- What happened: Compiler fails/warns because printf has no declaration in scope (implicit declaration is not allowed in C99/C11/C17/C23).
+- Why it matters: Header files like `<stdio.h>` provide function prototypes so the compiler can check argument types and return values.
+- Fix: Add `#include <stdio.h>` at the top.
