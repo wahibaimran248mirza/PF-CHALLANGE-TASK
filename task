@@ -1,0 +1,72 @@
+# Task 1.1: Division and GCD with Subtraction Only
+
+## 1. Division Algorithm (A / B -> Q, R)
+1. Read A
+2. Read B
+3. Compare B == 0
+4. Go to step 14 (if true)
+5. Assign Q = 0
+6. Assign R = A
+7. Compare R < B
+8. Go to step 13 (if true)
+9. Subtract B from R
+10. Add 1 to Q
+11. Go to step 7
+12. Assign R = R
+13. Output Q, R
+14. Output "Error: B must be zero or positive guard triggered; division by zero prevented"
+
+Notes:
+- If B > A: Step 7 is true on the first check, so it jumps to step 13 and outputs Q = 0, R = A.
+- If A == B: Step 7 is false, steps 9-10 run once, then step 7 is true, outputting Q = 1, R = 0.
+
+## 2. GCD Algorithm (Euclid's Subtraction Method)
+1. Read A
+2. Read B
+3. Compare B == 0
+4. Go to step 13 (if true)
+5. Compare A == B
+6. Go to step 12 (if true)
+7. Compare A > B
+8. Go to step 11 (if true)
+9. Subtract A from B
+10. Go to step 5
+11. Subtract B from A
+12. Output A
+13. Output "Error: B must be positive; GCD guard triggered"
+
+Notes:
+- If B > A: Steps 7-8 are false, so step 9 subtracts A from B and loops back.
+- If A == B: Step 5 is true, so it jumps to step 12 and outputs A.
+
+## 3. Trace Table: 47 / 5 (columns: step, R, Q)
+| step | R | Q |
+| :--- | :---: | :---: |
+| init | 47 | 0 |
+| 9-10 (1) | 42 | 1 |
+| 9-10 (2) | 37 | 2 |
+| 9-10 (3) | 32 | 3 |
+| 9-10 (4) | 27 | 4 |
+| 9-10 (5) | 22 | 5 |
+| 9-10 (6) | 17 | 6 |
+| 9-10 (7) | 12 | 7 |
+| 9-10 (8) | 7 | 8 |
+| 9-10 (9) | 2 | 9 |
+
+- Total subtractions: 9 (Q = 9, R = 2).
+
+## 4. Trace Table: GCD(252, 105) (columns: step, A, B)
+| step | A | B |
+| :--- | :---: | :---: |
+| init | 252 | 105 |
+| 11 (1) | 147 | 105 |
+| 11 (2) | 42 | 105 |
+| 9 (3) | 42 | 63 |
+| 9 (4) | 42 | 21 |
+| 11 (5) | 21 | 21 |
+
+- Total subtractions: 5 (GCD = 21).
+
+## 5. Termination & B = 0 Guard
+- Division termination: Each iteration subtracts a positive B from R while R >= B, so R strictly decreases and is bounded below by 0, guaranteeing termination in at most floor(A / B) steps.
+- GCD termination: Each iteration replaces the larger number with the positive difference, so A + B strictly decreases while remaining >= 2, guaranteeing A.
