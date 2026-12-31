@@ -1,0 +1,7 @@
+# Task 5.1 notes
+
+Put everything in `main` (no arrays, no extra functions) and used `switch` for month names and day counts.
+
+- Zeller gives 0 for Saturday, so `(h + 6) % 7` lines up Sunday at column 0.
+- Checked Feb 2028 (29 days) and Dec 2026.
+- 1583 is the Gregorian cutoff. Britain adopted it in Sept 1752 and dropped 11 days, while this code just prints a normal 30-day month.
